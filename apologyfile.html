@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apology Gallery</title>
+    <style>
+        :root{--bg:#0f1724;--card:#0b1220;--accent:#7dd3fc;--muted:#94a3b8}
+        html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#071022 0%, #0b1220 60%);color:#e6eef6}
+        header{position:sticky;top:0;background:rgba(6,10,16,0.6);backdrop-filter:blur(6px);padding:10px 18px;display:flex;gap:12px;align-items:center;z-index:20}
+        header h1{margin:0;font-size:18px;color:var(--accent)}
+        nav a{color:var(--muted);text-decoration:none;padding:6px 8px;border-radius:6px}
+        nav a:hover{background:rgba(125,211,252,0.08);color:var(--accent)}
+        main{max-width:1200px;margin:28px auto;padding:20px}
+
+        /* Section styles: make each section visually unique */
+        section{margin:40px 0;padding:28px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+        section h2{margin-top:0}
+
+        /* Gallery grid */
+        .images-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+        .thumb{width:100%;height:100px;object-fit:cover;border-radius:8px;display:block;cursor:pointer;transform-origin:center;transition:transform .18s ease,box-shadow .18s ease}
+        .thumb:hover{transform:scale(1.06);box-shadow:0 8px 22px rgba(7,10,18,0.6)}
+
+        /* Videos subsection */
+        .videos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+        .video-slot{position:relative;border-radius:8px;overflow:hidden;background:#000;aspect-ratio:16 / 9;}
+        .video-slot video{width:100%;height:100%;object-fit:cover;display:block;}
+        .video-overlay{position:absolute;left:0;right:0;bottom:0;padding:8px;color:#fff;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.6));font-size:13px}
+
+        /* Modal viewer */
+        .modal{position:fixed;inset:0;background:rgba(2,6,23,0.8);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50;opacity:0;pointer-events:none;transition:opacity .16s}
+        .modal.open{opacity:1;pointer-events:auto}
+        .modal img{max-width:100%;max-height:90vh;border-radius:10px}
+        .modal .caption{color:#bcd6ff;margin-top:8px;text-align:center}
+
+        /* Apology typewriter */
+        .typewriter{font-family:Georgia,serif;font-size:20px;color:#ffecec}
+        .cursor{display:inline-block;width:10px;background:var(--accent);margin-left:6px;animation:blink .9s steps(2) infinite}
+        @keyframes blink{50%{opacity:0}}
+
+        /* Balloons for wishes */
+        .balloon{position:absolute;width:18px;height:26px;border-radius:50%;background:linear-gradient(180deg,#ffb3d9,#ff6f91);animation:float 6s linear infinite;opacity:.95}
+        @keyframes float{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-40vh) rotate(12deg)}100%{transform:translateY(-80vh) rotate(-6deg)}}
+
+        /* Farewell fade */
+        .farewell{display:flex;align-items:center;justify-content:space-between;gap:14px}
+        .btn{background:var(--accent);border:none;padding:10px 14px;border-radius:8px;color:#052535;cursor:pointer;font-weight:600}
+
+        footer{color:var(--muted);text-align:center;padding:20px 0;font-size:13px}
+        @media (max-width:520px){.thumb{height:86px}}
+    </style>
+    </head>
+<body>
+    <header>
+        <h1>Apology Gallery</h1>
+        <nav>
+            <a href="#gallery">Gallery</a>
+            <a href="#why">Why</a>
+            <a href="#apology">Apology</a>
+            <a href="#wishes">Wishes</a>
+            <a href="#farewell">Farewell</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1st Section: Images + Videos -->
+        <section id="gallery">
+            <h2>Memories — Images (103) & Videos (9)</h2>
+            <p style="color:var(--muted);margin-top:6px">These are the actual photos I had of you or with you. Click any image to enlarge it.</p>
+
+            <div id="images" class="images-grid" aria-live="polite"></div>
+            <div class="image-summary" style="margin-top:18px;padding:16px;background:rgba(125,211,252,0.05);border-left:4px solid var(--accent);border-radius:10px;color:var(--muted);line-height:1.6;">
+                <strong>NOTE:</strong> This gallery contains the real pictures I had of you, matching pfps, a portion of your art, and some times that we bonded. To simply put it, I wanted to "give them back" to you, in a way. These photos are not just images; they are fragments of moments we shared, glimpses of your presence in my life. Each one holds a memory, a feeling, or a story that I wanted to preserve and share with you. They are not curated for perfection but collected for their significance — the smiles, the candid shots, the times we were together. I hope that as you look through them, you can see the care and intention behind this collection.
+            </div>
+
+            <h3 style="margin-top:24px">Featured Video Slots</h3>
+            <div id="videos" class="videos-grid"></div>
+        </section>
+
+        <!-- 2nd Section: Why these images & videos -->
+        <section id="why" style="background:linear-gradient(180deg,#071029,#071633);">
+            <h2>Why I put all these images and videos</h2>
+            <p style="color:var(--muted)">These images and videos are snapshots — reminders of small moments, matching pfps, and mostly just you. They are intentionally many: quantity makes a pattern of care, and each one holds a tiny context. I wish I could tell that to you properly.</p>
+            <details style="margin-top:12px;color:var(--muted)"><summary style="cursor:pointer">Read a slightly longer note</summary>
+                <p style="margin-top:8px">I collected these as a way to preserve what mattered. The videos are short clips that bring motion and sound, something still images can't capture. Treat them as a gallery of intention rather than a curated portfolio. I am giving this file to you, so at the very least, I want you to know how much they mean to me.</p>
+            </details>
+        </section>
+
+        <!-- 3rd Section: Apology -->
+        <section id="apology" style="background:linear-gradient(180deg,#3b0b1f,#2a0a14);position:relative;overflow:hidden;">
+            <h2>Apology</h2>
+            <p class="typewriter" id="apologyText"></p><span class="cursor" id="cursor"></span>
+        </section>
+
+        <!-- 4th Section: Wishing them the best -->
+        <section id="wishes" style="min-height:160px;position:relative;background:linear-gradient(180deg,#06121a,#062430)">
+            <h2>Wishing You the Very Best</h2>
+            <p style="color:var(--muted)">I genuinely hope you find happiness, growth, and peace in what comes next. These are sincere wishes — small tokens carried by these floating notes.</p>
+            <div id="balloon-container" aria-hidden="true"></div>
+        </section>
+
+        <!-- 5th Section: Farewell -->
+        <section id="farewell" style="background:linear-gradient(180deg,#07102a,#051225)">
+            <h2>Farewell</h2>
+            <div class="farewell">
+                <p style="color:var(--muted);margin:0">Thank you for taking the time to look through this. Take care.</p>
+                <div>
+                    <button class="btn" id="fadeBtn">Gently Fade</button>
+                    <button class="btn" id="resetBtn" style="background:#e6eef6;color:#052535;margin-left:8px">Reset View</button>
+                </div>
+            </div>
+        </section>
+
+        <footer>Last time I'll be giving you something • Share to no one than yourself • Click images to enlarge</footer>
+    </main>
+
+    <!-- Modal for viewing images -->
+    <div id="modal" class="modal" aria-hidden="true">
+        <div>
+            <img id="modalImg" src="" alt="" />
+            <div class="caption" id="modalCaption"></div>
+        </div>
+    </div>
+
+    <script>
+        const imagesContainer = document.getElementById('images');
+        const imagePaths = [
+            'BATCH 1/110e4662-2b8f-4cb9-8a8e-b95db047f720.jpg',
+            'BATCH 1/11adf75b-1cc2-4a7e-8fdc-d9df2087a1a9.jpg',
+            'BATCH 1/29aa622f-bdaa-4901-8043-eac018ae3bff.jpg',
+            'BATCH 1/2bec3596-4e34-4a3a-ba0b-87feb45c773f.jpg',
+            'BATCH 1/3934f143-878f-40e0-b93e-641ac3881a41.jpg',
+            'BATCH 1/41e92efe-36b0-465a-ae5e-390113b2cb0e.jpg',
+            'BATCH 1/5b3268a4-c28c-4068-a4d7-f6ec19f1029b.jpg',
+            'BATCH 1/5d2bd2b6-a0c7-4ce4-80aa-3b5297dca922.jpg',
+            'BATCH 1/6adc62bf-73a9-4f58-986e-f5bd320303ff.jpg',
+            'BATCH 1/70c9500b-742e-473a-ab96-398565cd1d43.jpg',
+            'BATCH 1/750aad28-80b4-4628-851a-fbce01ab11e8.jpg',
+            'BATCH 1/81ab9165-10a2-4cc8-ae8c-0b359e85eaca.jpg',
+            'BATCH 1/88f6a9ff-385f-4245-95f6-19c365ac4b2a.jpg',
+            'BATCH 1/98f46528-52ee-4002-99dc-f9432b7cbd8c.jpg',
+            'BATCH 1/9be2e0bb-b4af-48be-817e-b886cb5c2b3a.jpg',
+            'BATCH 1/a27e9011-9bc6-45fe-8634-033ff4f74172.jpg',
+            'BATCH 1/a295fc28-a8d2-4a90-a643-ce9221938930.jpg',
+            'BATCH 1/aabe1621-6093-441b-8967-702ab6178f10.jpg',
+            'BATCH 1/b4ee314a-21a8-4cbf-9439-6b90893e37f6.jpg',
+            'BATCH 1/b6c9749c-5dde-415d-bc1d-e96959eb4e37.jpg',
+            'BATCH 1/c2eba050-7bf9-4580-98d1-0a9ea60d6366.jpg',
+            'BATCH 1/cd1bda57-0aa9-40c0-b301-61c4d7e1ea4d.jpg',
+            'BATCH 1/dc370dfe-65b7-4412-a4ea-a291a81703e3.jpg',
+            'BATCH 1/dd0ab470-18b6-4fa0-9287-ca093b03b2bd.jpg',
+            'BATCH 1/e10dec8c-0104-430a-b609-36d7d13337dc.jpg',
+            'BATCH 1/e44d80c0-1d2e-44d8-82cd-2f7ee1d2334e.jpg',
+            'BATCH 1/e7547a1d-5e6b-4ea1-aac4-e4a4bd63b271.jpg',
+            'BATCH 1/e820b71f-3fb6-4024-839b-76535723ed4f.jpg',
+            'BATCH 1/e9629dc8-df88-4506-834f-bc340b3a5d58.jpg',
+            'BATCH 1/e9bc0bd8-ed1e-4b3d-a16a-a2ab62e83b22.jpg',
+            'BATCH 1/ef6e21d2-3329-490b-b76c-dfee1a9ff408.jpg',
+            'BATCH 1/f9793442-e104-4558-bd4f-b8d40a019675.jpg',
+            'BATCH 2/02b09608-2f1a-44c7-8e04-44ed2b314925.jpg',
+            'BATCH 2/0a3634b0-fc44-420a-afcc-4525777fa15b.jpg',
+            'BATCH 2/1548d242-cb60-4d7d-b9b5-4f43e1f464d7.jpg',
+            'BATCH 2/15786234-24f2-406b-a02f-ecd0f3eaccdd.jpg',
+            'BATCH 2/1e91d7c0-c668-4ab7-ad51-ddb65791ef0b.jpg',
+            'BATCH 2/284ed090-cdd8-45c4-8729-e95c615a2fa3.jpg',
+            'BATCH 2/2b3aa3e8-c2d1-4a40-b8fb-cbac1722a1c5.jpg',
+            'BATCH 2/2db4bc0e-40ed-4765-a214-530f7bca62b7.jpg',
+            'BATCH 2/43fbbdc3-0181-481d-bcb7-b8eb681c5dc4.jpg',
+            'BATCH 2/45773ace-2d4b-4548-b03d-bdd3bad3f4e3.jpg',
+            'BATCH 2/47e605c1-5896-4340-938f-9a24a730068b.jpg',
+            'BATCH 2/484385ae-d428-47b2-9a83-5123f5ea7873.jpg',
+            'BATCH 2/4d1e0cb3-1362-467e-9f67-53331fd4cc73.jpg',
+            'BATCH 2/521a83ae-abfd-4fb8-82ca-1278f3ad6863.jpg',
+            'BATCH 2/547c937b-0a0a-487d-a286-84f559bc5f18.jpg',
+            'BATCH 2/592f7ffc-ed56-4e10-8a75-4496c0ed3820.jpg',
+            'BATCH 2/6f61f297-af5f-4337-b223-bcb4d4e4bb77.jpg',
+            'BATCH 2/76c701ab-3f1a-4d39-a5ab-22d1babdb8d6.jpg',
+            'BATCH 2/7e135bcf-80dc-4000-9a15-f7e9286f858e.jpg',
+            'BATCH 2/8f290b81-7ff4-412a-93e7-fa0d56c2ba4a.jpg',
+            'BATCH 2/9ef597f4-78cf-45ee-beaa-7431d03b3f64.jpg',
+            'BATCH 2/a21709f7-ac13-4b56-ba78-cdcff3a72248.jpg',
+            'BATCH 2/a24d3a64-b533-4b58-9ec5-60a6ff8a2b01.jpg',
+            'BATCH 2/a4c6a0eb-6eee-4b5d-b9c5-7635094b2a41.jpg',
+            'BATCH 2/b58fdddc-c8ca-4ccc-a0f3-233ab9ec230b.jpg',
+            'BATCH 2/bae49a59-cf5c-431d-bb74-cc0fb4de2433.jpg',
+            'BATCH 2/bbda9c67-d440-446f-b1a2-a41bc9722e3a.jpg',
+            'BATCH 2/ca86a383-f37d-4366-9240-af149913b3e2.jpg',
+            'BATCH 2/cf199a7c-80a2-48fe-9660-4aa2bab7541a.jpg',
+            'BATCH 2/da765295-8fb4-4008-8265-cf964e3c0d8a.jpg',
+            'BATCH 2/edff9642-4e55-4358-8e45-c5606ad5c45b.jpg',
+            'BATCH 2/f0820751-28c8-4233-8af4-e1ea2599daf4.jpg',
+            'BATCH 3/0c1f6440-48c8-4195-8a0b-a7a40eb10d29.jpg',
+            'BATCH 3/1591b5f3-c993-412e-998b-d6f7a646f208.jpg',
+            'BATCH 3/1757a8c7-0033-4de6-b9ed-6087d0ddd8b3.jpg',
+            'BATCH 3/1a6bf4b0-f86c-49a3-8b04-e64c93e9a37f.jpg',
+            'BATCH 3/2842152d-951c-4555-a0f4-a9449ef32d79.jpg',
+            'BATCH 3/306c1073-c5a9-4c0f-9308-4333d08aea21.jpg',
+            'BATCH 3/30d129df-078e-4172-82cc-b0a4aa004f1f.jpg',
+            'BATCH 3/33bb66d6-2cc3-4842-9551-6c99d7242a47.jpg',
+            'BATCH 3/3a70aae5-30d1-463b-8cc8-058f4f8016fb.jpg',
+            'BATCH 3/43ffc97b-7112-4fea-bd85-85e758aa313d.jpg',
+            'BATCH 3/4d87a47b-eba7-4ad4-8aca-93e450f6a0ea.jpg',
+            'BATCH 3/517670a4-1bb7-4e81-9f02-6b0b1d234a7a.jpg',
+            'BATCH 3/52c6a00a-42f6-4643-b721-9aa285b8b43a.jpg',
+            'BATCH 3/53c97c88-8140-4a5a-af3f-62646327cae0.jpg',
+            'BATCH 3/5cd0911c-86dc-4477-b39d-3564b8ee81f8.jpg',
+            'BATCH 3/60cabbae-4663-4673-bc13-e6a6219016ae.jpg',
+            'BATCH 3/67132467-efc0-4bdb-8649-b70a87d4a6bb.jpg',
+            'BATCH 3/78a5f89c-b44b-4cb6-8e3e-b592fdae3d42.jpg',
+            'BATCH 3/7cd7610c-adc6-452b-a6bb-9a4e920a1a80.jpg',
+            'BATCH 3/95dad1c2-83e7-4361-aaa8-a5bbf5361684.jpg',
+            'BATCH 3/99fe1f6d-015e-4b89-a1fa-b00781173471.jpg',
+            'BATCH 3/9b604596-62a6-482d-ab02-4fdc10f8d493.jpg',
+            'BATCH 3/9de40e5a-8607-47ba-ab97-b33310e3b47e.jpg',
+            'BATCH 3/a5581156-7c2d-4d2e-9867-bdc010499250.jpg',
+            'BATCH 3/a56e105f-82bd-48c4-a05b-294083158dc7.jpg',
+            'BATCH 3/ac6febec-fb03-4a36-90e9-8c380ce336f0.jpg',
+            'BATCH 3/af512824-a9f1-46be-9dfb-29e7092dbd0b.jpg',
+            'BATCH 3/b4e65a7b-b491-473e-ad04-c6de4a0b8cbc.jpg',
+            'BATCH 3/b87b9679-5263-4693-8aa1-99b705de2351.jpg',
+            'BATCH 3/c0b74466-7597-446a-8461-a1a05d306a8d.jpg',
+            'BATCH 3/c2e75a9b-eac1-4cb8-9b4d-4446d6d296c4.jpg',
+            'BATCH 3/c34db55a-4b1e-4cbc-9a8f-c67faeaa3ebb.jpg',
+            'BATCH 3/c83547d6-ab81-4a3f-94f8-39daf57b0465.jpg',
+            'BATCH 3/cb2349ca-d580-4289-a239-e9e93079db31.jpg',
+            'BATCH 3/d41975bf-c6c4-44e5-88c4-fc9c776f49e5.jpg',
+            'BATCH 3/ebeab723-794c-4bac-ba61-d52db92637d3.jpg',
+            'BATCH 3/f3066bdb-4372-4466-90b1-7a808003b684.jpg',
+            'BATCH 3/f38b5343-5b15-41bf-94fa-4d9fd5dc9f8d.jpg',
+            'BATCH 3/f7298317-ff83-4845-9f16-716e26a1db33.jpg'
+        ];
+        imagePaths.forEach((path,index)=>{
+            const img = document.createElement('img');
+            img.className='thumb';
+            img.loading='lazy';
+            img.alt = `Photo ${index + 1}`;
+            img.src = path;
+            img.addEventListener('click',()=>openModal(img.src,`Photo ${index + 1}`));
+            imagesContainer.appendChild(img);
+        });
+
+        const videosContainer = document.getElementById('videos');
+        const videoPaths = [
+            'Video/2599caa5-355b-4524-b931-fa193ba14049.mp4',
+            'Video/270f9bb5-4b1e-4da7-b6a5-418fb453e217.mp4',
+            'Video/46e71eed-3b0f-4fce-9cf6-08b6172156c9.mp4',
+            'Video/50ac8fd1-fc1f-4b99-bc53-1527799ee472.mp4',
+            'Video/58214d06-6f2d-4aeb-8d68-9bd587da8224.mp4',
+            'Video/76332d1e-8152-4524-95af-52420a6a6dc5.mp4',
+            'Video/88162bbb-1d39-44f0-8023-d3497dcb5c04.mp4',
+            'Video/b224495e-4dc3-45a9-b6f1-64c520535019.mp4',
+            'Video/d48c4159-d294-45b7-8207-266c913abbf3.mp4'
+        ];
+        videoPaths.forEach((path,index)=>{
+            const slot=document.createElement('div');slot.className='video-slot';
+            const video=document.createElement('video');
+            video.controls=true;video.style.width='100%';video.style.display='block';
+            video.src=path;video.preload='metadata';
+            const overlay=document.createElement('div');overlay.className='video-overlay';
+            slot.appendChild(video);slot.appendChild(overlay);
+            videosContainer.appendChild(slot);
+        });
+
+        // Modal viewer
+        const modal = document.getElementById('modal'); const modalImg = document.getElementById('modalImg'); const modalCaption = document.getElementById('modalCaption');
+        function openModal(src,caption){modalImg.src=src;modalImg.alt=caption;modalCaption.textContent=caption;modal.classList.add('open');modal.setAttribute('aria-hidden','false');}
+        modal.addEventListener('click',()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');});
+
+        // Apology typewriter
+        const apologyText = "I am sorry for giving you love I believed was genuine, even when it was not the love you needed. I am sorry for bringing more burdens than comfort, for not being the man you needed, and for failing to be the partner I should have been. I want to apologize for everything, and to let you know that I am truly guilty of what I did. I am not asking for forgiveness; I only want you to know that I am sorry for being like this, and that I regret the pain I caused you. I hope you can find happiness and peace, even if it's not with me.";
+        function typeWriter(el, text, idx=0){ if(idx<=text.length){ el.textContent = text.slice(0, idx); setTimeout(()=>typeWriter(el,text,idx+1), 18); } }
+        const apEl = document.getElementById('apologyText'); typeWriter(apEl, apologyText);
+
+        // Balloons - small gimmick in wishes
+        const balloonContainer = document.getElementById('balloon-container');
+        for(let b=0;b<7;b++){ const bEl=document.createElement('div');bEl.className='balloon';bEl.style.left = (10 + b*12) + '%'; bEl.style.background = `linear-gradient(180deg,hsl(${b*40},80%,70%),hsl(${b*40},70%,55%))`; bEl.style.animationDelay = (Math.random()*3)+'s'; bEl.style.bottom='20px'; balloonContainer.appendChild(bEl); }
+
+        // Farewell fade / reset
+        document.getElementById('fadeBtn').addEventListener('click',()=>{ document.body.style.transition='opacity 1.4s ease'; document.body.style.opacity='0'; setTimeout(()=>document.body.style.display='none',1500); });
+        document.getElementById('resetBtn').addEventListener('click',()=>{ document.body.style.display=''; document.body.style.opacity='1'; });
+
+        // small accessibility helper: allow Escape to close modal
+        document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); } });
+    </script>
+</body>
+</html>
